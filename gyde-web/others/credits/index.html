@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Credits</title>
+        <meta name="description" content="Page Description." />
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link href="favicon.png" rel="icon" type="image/x-icon" />
+
+        <link rel="stylesheet" href="/css/core.css" />
+        <link rel="stylesheet" href="/css/shared.css" />
+        <link rel="stylesheet" href="credits.css" />
+        <link rel="stylesheet" href="/css/palettes/credits.css" />
+    </head>
+
+    <body>
+        <div class="compooter">
+            <div class="screen">
+                <div class="go-back">
+                    <a href="/"></a>
+                </div>
+                <div class="pc-content">
+                    <div class="screen-content crt-colorsep">
+                        <h1>Website Style</h1>
+
+                        <p>
+                            How Soon Is Now? - <a href="https://howsoonisnow.org" target="_blank">LINK</a> - Home header and some widgets<br />
+                            Ribo.zone - <a href="https://ribo.zone" target="_blank">LINK</a> - Dithering aesthetic<br />
+                            Medjed - <a href="https://medjed.nekoweb.org/credits/" target="_blank">LINK</a> - Win98 & font style<br />
+                        </p>
+                        <p class="highlight-text">
+                            These 3 websites heavily influenced the design and layout of my home page, they are all amazing sites that you should check out!
+                        </p>
+
+                        <h1>Fonts</h1>
+                        <p>CrimsonPro - Main Font<br />MS UI Gothic - Win98 elements (Windows only)<br />PixelMPlus - Win98 elements (Everywhere else)<br /></p>
+
+                        <h1>Widgets &amp; Tools</h1>
+                        <p>
+                            VirtualObserver's comment widget - <a href="https://virtualobserver.moe/ayano/comment-widget" target="_blank">LINK</a><br />
+                            Frills comment widget moderation tweak -
+                            <a href="https://frills.dev/blog/231023-add-moderation-to-comment-widget/" target="_blank">LINK</a>
+                            <br />
+                            dabamos 88x31 button collection - <a href="https://cyber.dabamos.de/88x31/" target="_blank">LINK</a><br />
+                            88x31 Button Maker - <a href="https://cyber.dabamos.de/88x31/" target="_blank">LINK</a><br />
+                        </p>
+
+                        <h1>Assets & Effects</h1>
+                        <p>
+                            Aseprite - <a href="https://aseprite.org" target="_blank">LINK</a> - Drawing buttons and icons<br />
+                            Betty's Graphics - <a href="https://bettysgraphics.neocities.org/backgrounds" target="_blank">LINK</a> - 90s web aesthetic
+                            backgrounds<br />
+                            lmas - <a href="https://gist.github.com/lmas/6a1bd445bc7a7145245085f4a740d3f5" target="_blank">LINK</a> - CRT effect<br />
+                        </p>
+                    </div>
+                    <div class="crt"></div>
+                </div>
+                <img class="computer-img" src="images/pc.png" alt="" />
+            </div>
+        </div>
+
+        <script>
+            const segments = decodeURIComponent(location.pathname).split("/").filter(Boolean);
+            const place = segments.pop() || "What";
+            document.querySelectorAll(".place").forEach((el) => {
+                el.textContent = place;
+            });
+        </script>
+    </body>
+</html>

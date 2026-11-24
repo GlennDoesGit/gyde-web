@@ -1,0 +1,557 @@
+body {
+    background-image: url(../images/background/home.png);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    margin: 0;
+    padding: 0;
+}
+
+/* Header Elements */
+header {
+    text-align: center;
+    margin-bottom: 6px;
+
+    cursor: default;
+}
+
+#category-tooltip {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+    width: auto;
+    min-height: 32px;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    color: var(--color-text);
+    background-image: url(/images/ui/dark-dither-bg.png);
+    border: 1px dashed var(--color-highlight);
+    box-shadow: 0 0 8px var(--color-black);
+    font-family: "CrimsonPro";
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.25;
+    text-align: left;
+    pointer-events: none;
+}
+
+#category-tooltip[hidden] {
+    display: none;
+}
+
+.webtitle {
+    font-family: "blue";
+    font-size: 5rem;
+    text-shadow:
+        2px 3px 0px var(--color-black),
+        0px 0px 24px var(--color-black),
+        0px 0px 12px var(--color-text);
+    letter-spacing: 12px;
+    margin-top: 1rem;
+}
+
+#splash-text {
+    font-family: "CrimsonPro";
+    color: yellow;
+    font-weight: 800;
+    font-size: 22px;
+    text-shadow:
+        2px 2px 0px var(--color-black),
+        0px 0px 6px var(--color-black);
+
+    margin-top: -8px;
+}
+
+/* Main Content Panels */
+.panels {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    grid-template-areas: "left main right";
+    justify-content: center;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.left-sidebar,
+.right-sidebar,
+.main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+    align-content: start;
+}
+
+.main {
+    grid-area: main;
+    width: 500px;
+}
+
+.left-sidebar {
+    grid-area: left;
+    width: 240px;
+}
+
+.right-sidebar {
+    grid-area: right;
+    width: 260px;
+}
+
+.intro .winbody {
+    padding: 1.5em;
+    font-size: 18px;
+    font-family: CrimsonPro;
+}
+
+.intro,
+.intro .winbody {
+    overflow: visible;
+}
+
+.intro h2 {
+    padding-bottom: 12px;
+}
+
+.arc {
+    transform: scaleX(-1);
+    z-index: 5;
+    float: right;
+    position: relative;
+
+    margin-left: -70px;
+    margin-bottom: -70px;
+
+    top: -15px;
+    right: -75px;
+}
+
+.updates,
+.todo {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+}
+
+.updates {
+    flex: 6.5 1 0;
+}
+
+.update-todo-grp {
+    display: flex;
+    gap: 12px;
+    height: 150px;
+}
+
+.updates .winbody,
+.todo .winbody {
+    flex: 1;
+    min-height: 0;
+    padding: 2px;
+    display: flex;
+    flex-direction: column;
+}
+
+.update-log,
+.todo-log {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+.update-entry {
+    padding: 8px 16px;
+
+    h2 {
+        color: var(--color-text2);
+        font-size: 14px;
+    }
+
+    p {
+        font-size: 16px;
+        padding: 4px 6px;
+    }
+}
+
+.update-entry:last-child {
+    color: var(--color-text3);
+    text-align: center;
+    padding: 18px 16px;
+    margin-bottom: 12px;
+}
+
+.update-todo-grp .todo {
+    flex: 3.5 1 0;
+    min-width: 0;
+}
+
+.todo-log {
+    padding: 8px;
+}
+
+/* --------- */
+/* BUTTONS!! */
+/* --------- */
+
+.mybutton {
+    display: flex;
+    flex-direction: column;
+
+    img {
+        padding: 2px;
+        text-align: center;
+        transform: scale(1);
+        transition: transform 0.2s ease;
+
+        &:hover {
+            transform: scale(1.1);
+            z-index: 5;
+        }
+    }
+
+    textarea {
+        width: 160px;
+        height: 48px;
+        resize: none;
+        margin-top: 4px;
+    }
+}
+
+.mybutton .winbody {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Icons */
+.pc-ico {
+    background-image: url(../images/icons/pc.png);
+}
+.pin-ico {
+    background-image: url(../images/icons/pin.png);
+}
+.compass-ico {
+    background-image: url(../images/icons/compass.png);
+}
+
+/* ------ */
+/* PINNED */
+/* ------ */
+.pinned li {
+    padding: 2px 4px;
+    list-style: none;
+}
+
+.pinned .winbody p {
+    margin-top: 4px;
+    padding: 4px;
+    color: var(--color-text2);
+}
+
+/* ------ */
+/* STATUS */
+/* ------ */
+.status .winbody {
+    background-image: url(../images/ui/dark-dither-bg.png);
+    font-size: 14px;
+}
+
+.status-mood-container {
+    background-color: var(--mood-bg);
+    outline: solid 1px var(--color-text);
+    width: fit-content;
+    margin-bottom: 5px;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#status-mood-img {
+    margin-left: 3px;
+    box-shadow: 1px 1px 0px var(--color-black);
+    height: 8px;
+}
+
+#status-mood {
+    font-size: 12px;
+    padding: 0px 2px;
+}
+
+#status-date {
+    color: var(--color-text2);
+}
+
+.status-day-log {
+    margin-top: 4px;
+    a {
+        float: right;
+    }
+}
+
+/* ------- */
+/* WEATHER */
+/* ------- */
+#weather-content {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+
+    font-family: CrimsonPro;
+    font-size: 16px;
+    padding: 14px 10px;
+    padding-bottom: 16px;
+
+    cursor: default;
+}
+
+#weather-icon {
+    margin-left: 4px;
+    min-width: 32px;
+    min-height: 32px;
+    image-rendering: pixelated;
+}
+
+#weather-content-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#weather-desc,
+#weather-temp {
+    font-weight: 600;
+    font-style: italic;
+}
+
+/* ---- */
+/* DATE */
+/* ---- */
+#date-header {
+    font-family: "CrimsonPro";
+    display: block;
+}
+
+.date-days {
+    font-weight: 600;
+    color: var(--color-highlight2);
+}
+
+#date-header h2 {
+    margin: 8px;
+    text-align: center;
+}
+
+#date-table {
+    width: 90%;
+    margin: 8px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+td {
+    padding: 2px;
+}
+
+#today {
+    background-color: var(--color-accent);
+    box-shadow: 2px 2px 0px var(--color-black);
+    font-weight: 800;
+
+    cursor: default;
+}
+
+/* ----- */
+/* MEDIA */
+/* ----- */
+#latest-movies {
+    cursor: default;
+    padding-bottom: 2px;
+}
+
+.movie-entry {
+    padding-top: 4px;
+}
+
+.date-watched {
+    color: var(--color-text3);
+    font-size: 13px;
+}
+
+.movie-title {
+    color: var(--color-highlight2);
+    font-family: CrimsonPro;
+    font-weight: 400;
+    font-size: 16px;
+}
+
+.rating {
+    display: flex;
+    width: 10px;
+    margin-top: 2px;
+    margin-right: -1px;
+    image-rendering: pixelated;
+}
+
+.movie-poster {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    max-width: 200px;
+    border: 6px solid var(--color-text);
+    outline: 1px solid var(--color-black);
+    image-rendering: pixelated;
+    filter: url(#dither) drop-shadow(6px 6px 0 var(--color-highlight2));
+}
+
+/* ----- */
+/* STEAM */
+/* ----- */
+#steam-profile {
+    display: flex;
+    align-items: center;
+
+    cursor: default;
+
+    margin-bottom: 6px;
+}
+
+#steam-status {
+    margin-left: 10px;
+    margin-top: -3px; /* idk how else to vertically center this lol */
+
+    p {
+        padding: 2px 0px;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+}
+
+#avatar {
+    width: 42px;
+    height: 42px;
+    background-image: url(../images/icons/steampfp.png);
+    background-size: 100%;
+    outline-style: solid;
+    outline-width: 1px;
+    outline-color: gray; /* how is dark gray lighter than gray what */
+}
+
+#latest-games {
+    padding-bottom: 2px;
+    cursor: default;
+}
+
+#steam-state {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.game-entry {
+    padding: 2px 0px;
+}
+
+.game-title {
+    color: var(--color-highlight);
+    font-family: CrimsonPro;
+    font-weight: 400;
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hours-played {
+    color: var(--color-text2);
+    font-size: 13px;
+}
+
+.game-poster {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    max-width: 320px;
+    border: 6px solid var(--color-text);
+    outline: 1px solid var(--color-black);
+    image-rendering: pixelated;
+    filter: url(#dither) drop-shadow(6px 6px 0 var(--color-highlight));
+}
+
+/* Scollring BUTTONS */
+
+.button-scroll {
+    width: 100%;
+    overflow: hidden;
+}
+
+.button-scroll-content {
+    display: flex;
+    width: max-content;
+    gap: 8px;
+    animation: scroll-buttons 30s linear infinite;
+}
+
+@keyframes scroll-buttons {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* -------------- */
+/* STATUS HISTORY */
+/* -------------- */
+.status-history {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    max-width: calc(100vw - 16px);
+    z-index: 900;
+}
+
+.status-history[hidden] {
+    display: none;
+}
+
+.status-history .winbar {
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+}
+
+.status-history .winbody {
+    padding: 2px;
+}
+
+#status-history-log {
+    max-height: 600px;
+    overflow-y: auto;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.status-history-entry {
+    padding: 6px 0;
+}
+
+.status-history-date {
+    color: var(--color-text2);
+    font-size: 13px;
+}
+
+.status-divider {
+    border: 1px solid var(--color-text4);
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
