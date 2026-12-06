@@ -81,10 +81,27 @@ function renderAnimes(animes, container) {
         episodes.dataset.tooltip = "Episode progress";
 
         title.append(titleText, " ", episodes);
+
+        if (anime.notes) {
+            const episodes = document.createElement("span");
+            episodes.className = "review";
+            episodes.textContent = "Note";
+            episodes.dataset.tooltip = `${anime.notes}`;
+
+            title.appendChild(episodes);
+        }
+
         animeEntry.appendChild(title);
 
         const rating = document.createElement("div");
         rating.className = "rating";
+        const ratingValue = anime.score ?? 0;
+        if (ratingValue == 0) {
+            rating.dataset.tooltip = "☆ Unrated";
+        } else {
+            rating.dataset.tooltip = `★ ${ratingValue}/10`;
+        }
+
         rating.appendChild(createHearts(anime.score));
         animeEntry.appendChild(rating);
 
@@ -117,7 +134,7 @@ const POSTER_GAP = 12;
 
 function attachPoster(target, poster) {
     target.addEventListener("mousemove", (e) => {
-        if (e.target.closest(".anime-episodes")) {
+        if (e.target.closest(".anime-episodes, .rating, .review")) {
             poster.style.display = "none";
             return;
         }

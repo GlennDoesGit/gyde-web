@@ -16,6 +16,7 @@
         <link rel="stylesheet" href="assets/comment-widget/comment-widget.css" />
 
         <!-- scripts -->
+        <script src="js/libs/gsap.min.js" defer></script>
         <script src="js/shared.js" defer></script>
         <script src="js/index.js" defer></script>
         <script src="js/movies.js" type="module" defer></script>
@@ -24,13 +25,12 @@
         <script src="js/status.js" defer></script>
         <script src="js/tooltip.js" defer></script>
         <script src="assets/comment-widget/comment-widget.js" defer></script>
-        <script src="js/libs/gsap.min.js" defer></script>
     </head>
 
-    <!-- Fellow source inspector, what'cha looking for? 0.0 -->
+    <!-- what'cha looking for? 0.0 -->
     <!---->
     <!-- feel free to reference anything for your own website's development -->
-    <!-- this site would not have been possible without hours of inspecting element of other websites, all of which you can find on the credits page! -->
+    <!-- this site would not have been possible without hours of inspecting the elements of other websites to learn, all of which you can find on the credits page! -->
     <!-- if you take anything here, credits are appreciated but not necessary. -->
     <!---->
 
@@ -38,7 +38,7 @@
         <div id="tooltip" role="tooltip"></div>
 
         <header>
-            <div class="webtitle wave-text">gydes web</div>
+            <div class="webtitle wave-text">gyde's web</div>
             <p class="wave-text" id="splash-text">SplashText</p>
         </header>
 
@@ -57,7 +57,7 @@
                     </a>
                     <ul>
                         <li>
-                            <a href="wip.html"><img src="about/favicon.png" class="icon" />webmaster [wip]</a>
+                            <a href="about/index.html"><img src="about/favicon.png" class="icon" />webmaster</a>
                         </li>
                         <li>
                             <a href="wip.html"><img src="about/site/favicon.png" class="icon" />webspace [wip]</a>
@@ -184,7 +184,7 @@
                             I absolutely <span class="highlight-text">adore</span> the indie-web and I've wanted to make my own personal site for a while. More
                             info <a href="wip.html">here</a> if you want.<br /><br />
 
-                            <img class="arc" src="images/random/neco-arc-lying-2.gif" alt="Neco-Arc lying down" />
+                            <img class="arc" src="images/random/neco-arc-lying-dither.gif" alt="Neco-Arc lying down" />
                             If you're here for business reasons <img src="images/emotes/PepeBusiness.png" class="emote" data-tooltip="pepe business" />, my
                             <a href="">portfolio page</a> contains all my past projects and accomplishments. <br /><br />Enjoy your stay and thanks for stopping
                             by!
@@ -206,9 +206,6 @@
                         <img src="images/buttons/newgrounds.gif" alt="the goat" />
                         <img src="images/buttons/firefoxget.gif" alt="the og" />
                         <img src="images/buttons/needsleep.jpg" alt="need sleep" />
-                        <img src="images/buttons/3computer.jpg" alt="love pcs" />
-                        <img src="images/buttons/graphicdesign.jpg" alt="graphic design" />
-                        <img src="images/buttons/internetarchive.png" alt="archive everything!" />
                         <img src="images/buttons/winrar.gif" alt="still on winrar" />
                         <img src="images/buttons/miku.gif" alt="migu migu" />
                         <img src="images/buttons/geocities.gif" alt="the og" />
@@ -228,9 +225,6 @@
                         <img src="images/buttons/newgrounds.gif" alt="the goat" />
                         <img src="images/buttons/firefoxget.gif" alt="the og" />
                         <img src="images/buttons/needsleep.jpg" alt="need sleep" />
-                        <img src="images/buttons/3computer.jpg" alt="love pcs" />
-                        <img src="images/buttons/graphicdesign.jpg" alt="graphic design" />
-                        <img src="images/buttons/internetarchive.png" alt="archive everything!" />
                         <img src="images/buttons/winrar.gif" alt="still on winrar" />
                         <img src="images/buttons/miku.gif" alt="migu migu" />
                         <img src="images/buttons/geocities.gif" alt="the og" />
@@ -253,6 +247,19 @@
                         </div>
                         <div class="winbody win-inset">
                             <div class="update-log winscroll">
+                                <div class="update-entry">
+                                    <h2>7-12-2026</h2>
+                                    <ul class="dash-list">
+                                        <li><a href="about/index.html">about page done!</a></li>
+                                        <li>a bunch of home page tweaks (added notes to media, new weather icons, etc i forgot)</li>
+                                    </ul>
+                                </div>
+                                <div class="update-entry">
+                                    <h2>30-11-2026</h2>
+                                    <ul class="dash-list">
+                                        <li>added reviews to movies</li>
+                                    </ul>
+                                </div>
                                 <div class="update-entry">
                                     <h2>26-11-2026</h2>
                                     <ul class="dash-list">
@@ -336,6 +343,7 @@
                                 <ul class="todo-dash-list">
                                     <li>finish wip pages (a lot)</li>
                                     <li>add minesweeper</li>
+                                    <li>make pages navigatable with keybaord</li>
                                 </ul>
                             </div>
                         </div>
@@ -388,7 +396,7 @@
                             <li><a href="gallery/nostalgia/">Nostalgia Shrine</a></li>
                             <li><a href="others/credits/">Credits</a></li>
                         </ul>
-                        <p class="centered" style="color: var(--color-text3); font-size: 12px">Cool pages you should see</p>
+                        <p class="centered" style="color: var(--color-text3); font-size: 12px">cool pages you should see</p>
                     </div>
                 </div>
 
@@ -446,6 +454,7 @@
                                 <p>Loading...</p>
                             </div>
                         </div>
+                        <a href="https://letterboxd.com/itsgyde/" class="media-source-link" target="_blank">via MAL</a>
                         <img class="bocchi" src="images/random/bocchirocking.gif" alt="bocchi" />
                     </div>
                 </div>

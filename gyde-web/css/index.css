@@ -50,7 +50,7 @@ header {
         0px 0px 24px var(--color-black),
         0px 0px 12px var(--color-text);
     letter-spacing: 12px;
-    margin-top: 1rem;
+    margin-top: 1.5rem;
 }
 
 #splash-text {
@@ -62,7 +62,7 @@ header {
         2px 2px 0px var(--color-black),
         0px 0px 6px var(--color-black);
 
-    margin-top: -8px;
+    margin-top: -6px;
 }
 
 /* Main Content Panels */
@@ -257,23 +257,16 @@ header {
     align-items: center;
 }
 
-/* Icons */
-.pc-ico {
-    background-image: url(../images/icons/pc.png);
-}
-.pin-ico {
-    background-image: url(../images/icons/pin.png);
-}
-.compass-ico {
-    background-image: url(../images/icons/compass.png);
-}
-
 /* ------ */
 /* PINNED */
 /* ------ */
 .pinned li {
     padding: 2px 4px;
     list-style: none;
+}
+
+.pinned ul {
+    margin-bottom: 4px;
 }
 
 .pinned .winbody p {
@@ -359,6 +352,11 @@ header {
     font-style: italic;
 }
 
+.timezone {
+    color: var(--color-text2);
+    font-style: italic;
+}
+
 /* ---- */
 /* DATE */
 /* ---- */
@@ -392,28 +390,29 @@ td {
     background-color: var(--color-accent);
     box-shadow: 2px 2px 0px var(--color-black);
     font-weight: 800;
+    border: 2px solid var(--color-accent2);
 
     cursor: default;
 }
 
 .holiday#today {
-    border: 2px solid rgb(204, 165, 106);
+    border: 2px solid rgb(230, 189, 129);
 }
 
 .holiday {
-    border: 1px dashed rgb(182, 136, 67);
+    border: 1px dashed rgb(230, 189, 129);
     background-color: rgba(105, 71, 19, 0.25);
     cursor: default;
 }
 
 .observance {
-    border: 1px dashed rgb(69, 124, 128);
+    border: 1px dashed rgb(90, 173, 179);
     background-color: rgba(44, 68, 82, 0.25);
     cursor: default;
 }
 
 .observance#today {
-    border: 2px solid rgb(106, 168, 204);
+    border: 2px solid rgb(90, 173, 179);
 }
 
 /* ----- */
@@ -442,7 +441,7 @@ td {
 }
 
 .letterboxd-link {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 #latest-movies {
@@ -503,7 +502,7 @@ td {
     z-index: 5;
     width: 64px;
     right: -30px;
-    top: 40px;
+    top: 67px;
     filter: drop-shadow(1px 1px 4px var(--color-black));
     rotate: 25deg;
 }
@@ -514,6 +513,19 @@ td {
     pointer-events: none;
     image-rendering: pixelated;
     z-index: 4;
+}
+
+.review {
+    color: var(--color-text);
+    font-family: CrimsonPro;
+    font-size: 10px;
+    line-height: 1;
+    padding: 0 2px;
+    padding-bottom: 1px;
+    margin-left: 4px;
+    background-color: var(--color-text4);
+    position: relative;
+    top: -1px;
 }
 
 /* ------ */
@@ -567,7 +579,7 @@ td {
     left: -50px;
     bottom: -10px;
     filter: drop-shadow(1px 1px 4px var(--color-black));
-    rotate: -5deg;
+    rotate: 0deg;
 }
 
 /* ----- */
@@ -598,6 +610,12 @@ td {
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 160px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#steam-state {
+    font-size: 14px;
 }
 
 #avatar {
@@ -613,11 +631,6 @@ td {
 #latest-games {
     padding-top: 2px;
     cursor: default;
-}
-
-#steam-state {
-    font-size: 13px;
-    font-weight: 600;
 }
 
 .game-entry {

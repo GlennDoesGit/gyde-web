@@ -99,6 +99,10 @@ function openStatusHistory() {
 
 function closeStatusHistory() {
     statusHistory.hidden = true;
+
+    document.querySelectorAll(".window").forEach((win) => {
+        win.classList.add("active");
+    });
 }
 
 statusLogLink.addEventListener("click", (e) => {

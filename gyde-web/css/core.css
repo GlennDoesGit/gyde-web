@@ -26,6 +26,10 @@ a:hover {
     color: var(--color-link2);
 }
 
+.em-hover:hover {
+    font-style: italic;
+}
+
 /* External Links */
 a[href^="http"] {
     text-decoration-style: solid;
@@ -38,7 +42,7 @@ a[href^="http"] {
 
 @font-face {
     font-family: "blue";
-    src: url("/assets/fonts/blue.woff") format("woff");
+    src: url("/assets/fonts/Blue\ Screen.ttf") format("woff");
 }
 
 @font-face {
@@ -69,4 +73,16 @@ a[href^="http"] {
     font-family: "PixelMPlus";
     src: url("../assets/fonts/PixelMplus12-Regular.ttf");
     font-weight: 700;
+}
+
+/* Handwritten Thick */
+@font-face {
+    font-family: "Darumadrop";
+    src: url("../assets/fonts/DarumadropOne.ttf");
+}
+
+/* Handwritten Thin */
+@font-face {
+    font-family: "ZenKurenaido";
+    src: url("../assets/fonts/ZenKurenaido.ttf");
 }
