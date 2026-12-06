@@ -1,8 +1,8 @@
 const GAME_API = "https://api.gyde.site/v1/steam/recent/";
 const MAX_GAMES = 2;
 const COL_ONLINE = "#79beda";
-const COL_PLAYING = "#a6e4b0";
-const COL_OFFLINE = "#c56666";
+const COL_PLAYING = "#87dd95";
+const COL_OFFLINE = "#c66666";
 
 function renderProfile(data) {
     if (!data) return;
@@ -84,6 +84,10 @@ function formatHours(hours) {
     const totalMinutes = Math.round(Number(hours) * 60);
     const h = Math.floor(totalMinutes / 60);
     const m = totalMinutes % 60;
+
+    if (m == 0) {
+        return `${h}h`;
+    }
     return `${h}h ${m}m`;
 }
 

@@ -66,10 +66,26 @@ function renderAnimes(films, container) {
         const title = document.createElement("p");
         title.textContent = film.title + " (" + film.year + ")";
         title.className = "movie-title";
+
+        if (film.review) {
+            const episodes = document.createElement("span");
+            episodes.className = "review";
+            episodes.textContent = "Note";
+            episodes.dataset.tooltip = `${film.review}`;
+
+            title.appendChild(episodes);
+        }
+
         movieEntry.appendChild(title);
 
         const rating = document.createElement("div");
         rating.className = "rating";
+        const ratingValue = film.rating ?? 0;
+        if (ratingValue == 0) {
+            rating.dataset.tooltip = "☆ Unrated";
+        } else {
+            rating.dataset.tooltip = `★ ${ratingValue}/5`;
+        }
         rating.appendChild(createHearts(film.rating));
         movieEntry.appendChild(rating);
 
@@ -97,6 +113,11 @@ const POSTER_GAP = 12;
 
 function attachPoster(target, poster) {
     target.addEventListener("mousemove", (e) => {
+        if (e.target.closest(".review, .rating")) {
+            poster.style.display = "none";
+            return;
+        }
+
         poster.style.left = `${e.clientX + POSTER_GAP}px`;
         poster.style.top = `${e.clientY - POSTER_GAP}px`;
         poster.style.transform = "translateY(-100%)";
@@ -107,7 +128,6 @@ function attachPoster(target, poster) {
         poster.style.display = "none";
     });
 }
-
 async function loadMovies() {
     const container = document.getElementById("latest-movies");
     try {

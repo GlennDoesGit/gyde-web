@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <!-- meta -->
+        <title>About Me</title>
+        <meta name="Gyde's Web" content="A personal indie website." />
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link href="favicon.png" rel="icon" type="image/x-icon" />
+
+        <!-- styles -->
+        <link rel="stylesheet" href="../css/core.css" />
+        <link rel="stylesheet" href="../css/shared.css" />
+        <link rel="stylesheet" href="../css/about.css" />
+        <link rel="stylesheet" href="../css/palettes/grayscale.css" />
+
+        <!-- scripts -->
+        <script src="../js/shared.js" defer></script>
+        <script src="../js/tooltip.js" defer></script>
+        <script src="../js/libs/gsap.min.js" defer></script>
+
+        <script src="../js/about.js" defer></script>
+    </head>
+
+    <body>
+        <div id="tooltip" role="tooltip"></div>
+
+        <div class="container broider">
+            <div class="title">about/me</div>
+
+            <nav class="nav" aria-label="site navigation">
+                <span class="nav-label">go somewhere else?</span>
+                <div class="nav-icons">
+                    <a href="../index.html" title="Home" aria-label="Home">
+                        <img src="../images/icons/home-32.png" />
+                        <span class="nav-text">home</span>
+                    </a>
+                    <a href="../wip.html" title="Site" aria-label="Site">
+                        <img src="../images/icons/site-32.png" />
+                        <span class="nav-text">site</span>
+                    </a>
+                    <a href="../wip.html" title="Favs" aria-label="Favs">
+                        <img src="../images/icons/favs-32.png" />
+                        <span class="nav-text">favs</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="scroll winscroll">
+                <div class="section-1">
+                    <div class="section-info general-info">
+                        <h1>general info</h1>
+                        <p>
+                            Hello! I'm either Glenn or Gyde depending on how you met me. I have been around for <span id="current-age">a while I guess</span>.
+                            I'm currently studying game-development
+                            <em class="txt-with-tooltip" data-tooltip="singapore requires me to waste 2 years of my life in military service">(on hold)</em>
+                            and would really like to release my own game some day.
+                            <br /><br />
+                            I've always been a very digital person. When I was 6, I got my first ever computer, an
+                            <span class="txt-with-tooltip" data-tooltip="<img class='dither-img' src='../images/random/ibm-r50e.png' alt='ibm thinkpad r50e'>"
+                                >ibm thinkpad r50e</span
+                            >
+                            running windows xp in 2010.
+                            <br /><br />
+                            I'm a completionist at heart, especially when it comes to games I really enjoy. Though, nowadays it's hard to find the time to chase
+                            full completions.
+                        </p>
+                        <div class="liked-genres">
+                            <p><b>Gyde's ever-increasing list of hobbies/interests:</b></p>
+                            <p>
+                                playing video games, video editing, programming, building computers, building keyboards, drawing (digitally), buying IEMs,
+                                playing guitar solos
+                            </p>
+                        </div>
+                        <em style="color: var(--color-text2); font-size: 16px"
+                            >Psst! You can find my taste in media in <a href="../wip.html" target="_blank">my favs page</a>...</em
+                        >
+                    </div>
+
+                    <div class="notepaper">
+                        <p style="text-align: center; font-weight: bold">some favorites</p>
+                        <table class="info-table">
+                            <tbody>
+                                <tr>
+                                    <td class="info-name">Season</td>
+                                    <td>Fall</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-name">Weather</td>
+                                    <td>Storms</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-name">Food</td>
+                                    <td>Pizza</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-name">Drink</td>
+                                    <td>Green Tea</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-name">Ore</td>
+                                    <td data-tooltip="<img class='dither-img' src='../images/random/celestine.png' alt='celestine'>">Celestine</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-name">Animal</td>
+                                    <td>Red Fox</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-name">Flora</td>
+                                    <td>Conifers</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-name">Tree</td>
+                                    <td>Redwoods</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="section-2">
+                    <div class="section-info mascot-info">
+                        <h1>mascot?</h1>
+                        <img src="../images/random/neco-1.png" />
+                        <p>
+                            Usually, if I don't have a better profile picture for a platform, I'd just put up an image of
+                            <span class="txt-with-tooltip" data-tooltip="Species: Neco<br>Gender: Yes (Female probably)<br>Height: 60cm<br>Weight: 8kg"
+                                ><em>neco-arc (<span style="font-size: 14px">ネコアルク</span>)</em></span
+                            >.<br /><br />
+                            She is a parody character of
+                            <a href="https://typemoon.fandom.com/wiki/Arcueid_Brunestud" target="_blank"><em>Arcueid</em></a> that embodies absurdity, chaos,
+                            and the most genuine definition of
+                            <a href="https://www.youtube.com/watch?v=G-D1XPJEerw" target="_blank"><em>"random bullshit"</em></a
+                            >, all of which I find very funny and endearing.
+                        </p>
+                        <img src="../images/random/neco-2.png" class="neco-right" />
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="section-3">
+                    <div class="section-info jp-info">
+                        <h1>日本語</h1>
+                        <p>
+                            Japanese is a language that I would love to eventually get good at. I'm currently studying it on and off when I have the time. My
+                            current goal is simply to be at a level where I can understand the language without subtitles.<br /><br />
+                            At the time of writing <em style="color: var(--color-text2)">(7/12/2026)</em>, I have learnt to fully recognize and read hiragana. I
+                            can recognize katakana but I'm not as fast at parsing the characters accurately. <br /><br />
+                            I'm also about halway through my Anki 1.5k Kaishi deck but keeping consistent is difficult. I have not gone too far on grammar which
+                            I know should probably be one of the first things before kanji but finding the time to actively learn grammar is harder than
+                            practicing to recognize characters through a flashcard app.<br /><br />
+                            Anyway, that's all I have for this page. I might expand on my japanese learning journey if I make a lot of progress on it.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+
+    <!-- very cool dithering filter -->
+    <svg image-rendering="optimizeSpeed" width="0" height="0">
+        <filter id="dither" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+            <!-- saturate or desaturate before filtering -->
+            <feColorMatrix type="saturate" values="0.85" in="SourceGraphic" result="soft" />
+
+            <feImage
+                width="4"
+                height="4"
+                xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAASElEQVR42gXBgQAAIAxFwW8QwhBCCCGEIYQQQgghhBBCCEMYwutOkphzYmbsvdG9l9YaEYG7o1or5xxKKay1UGYyxuC9R++dD7yGJkTj6F0HAAAAAElFTkSuQmCC"
+            />
+            <feTile result="tile" />
+
+            <feComposite operator="arithmetic" k1="0" k2="0.75" k3="0.25" k4="0" in="soft" in2="tile" />
+
+            <feComponentTransfer>
+                <feFuncR type="discrete" tableValues="0 0.333 0.667 1" />
+                <feFuncG type="discrete" tableValues="0 0.333 0.667 1" />
+                <feFuncB type="discrete" tableValues="0 0.333 0.667 1" />
+            </feComponentTransfer>
+        </filter>
+    </svg>
+</html>

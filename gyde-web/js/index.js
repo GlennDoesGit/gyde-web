@@ -1,22 +1,70 @@
+const splashTexts = [
+    "nat 1...",
+    "welcome!",
+    "a portfolio website",
+    "a personal website",
+    "bump me to work on a game",
+    "webmaster probably sleep deprived.",
+    "there's probably a bug somewhere",
+    "make games",
+    "optimized soon",
+    "likely programming",
+    "probably responsive",
+    "make it exist first",
+    "make it good later",
+    "you should make an indie website",
+    "listen to joji",
+    "listen to girl in red",
+    "listen to coldplay",
+    "listen to porter robinson",
+    "listen to c418",
+    "nat 20!",
+    "it works for me",
+    "javascript is hard",
+    "javascript is scary",
+    "css is very cool",
+    "but minecraft did it first",
+    "webmaster LOVES APIs!!!",
+    "I love the indie web!",
+    "it's cool to self host",
+    "what a thrill",
+    "すしとみずください",
+    "ジャイドのウェブ",
+    "にほんごのべんきょする",
+    "made with love for the indie-web",
+];
+
+splashTexts.push(`1 in ${splashTexts.length + 1} to get this btw`);
+
+const splashElement = document.getElementById("splash-text");
+
+const randomIndex = Math.floor(Math.random() * splashTexts.length);
+
+splashElement.textContent = splashTexts[randomIndex];
+
 // TIME WIDGET
 // Credits to https://louispretends.com for these snippets. I really liked it on his site.
 const timeElement = document.getElementById("local-time");
 
 if (timeElement) {
-    const timezone = Intl.DateTimeFormat([], { timeZoneName: "short" })
-        .formatToParts(new Date())
-        .find((p) => p.type === "timeZoneName").value;
+    const timezone =
+        Intl.DateTimeFormat([], { timeZoneName: "short" })
+            .formatToParts(new Date())
+            .find((p) => p.type === "timeZoneName")?.value ?? "";
+
+    const clockText = document.createTextNode("");
+    const tzSpan = document.createElement("span");
+    tzSpan.className = "timezone";
+    tzSpan.textContent = timezone ? ` (${timezone})` : "";
+
+    timeElement.replaceChildren(clockText, tzSpan);
 
     function updateTime() {
-        timeElement.textContent =
-            new Date().toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: true,
-            }) +
-            " (" +
-            timezone +
-            ")";
+        clockText.textContent = new Date().toLocaleTimeString([], {
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+        });
     }
 
     updateTime();
@@ -43,7 +91,7 @@ function getWindDescription(speed) {
 const weatherGroups = [
     {
         range: [0, 0],
-        desc: "Clear Sky",
+        desc: "Clear Skies",
         iconDay: "clear-day.png",
         iconNight: "clear-night.png",
     },
@@ -63,25 +111,24 @@ const weatherGroups = [
     },
 
     {
-        range: [3, 5],
+        range: [3, 4],
         desc: "Overcast",
         iconDay: "overcast.png",
         iconNight: "overcast.png",
     },
 
-    // OpenMeteo reporting fog in SG for some reason, overriding to cloudy.
-    // {
-    //     range: [40, 49],
-    //     desc: "fog",
-    //     iconDay: "fog.png",
-    //     iconNight: "fog.png",
-    // },
+    {
+        range: [5, 5],
+        desc: "Haze",
+        iconDay: "fog.png",
+        iconNight: "fog.png",
+    },
 
     {
         range: [40, 49],
-        desc: "Cloudy",
-        iconDay: "cloudy.png",
-        iconNight: "cloudy.png",
+        desc: "Fog",
+        iconDay: "fog.png",
+        iconNight: "fog.png",
     },
 
     // Drizzle group (WMO 50–59)
@@ -168,7 +215,7 @@ if (weatherTemp && weatherDesc && weatherWind && weatherIcon) {
             .then((res) => res.json())
 
             .then((data) => {
-                const temp = data.current.temperature_2m;
+                const temp = data.current.temperature_2m + 1; // BAD: A hack fix but OpenMeteo is consistently 1-2 degrees under actual weather reports.
                 const code = data.current.weather_code;
                 const wind = data.current.wind_speed_10m;
                 const isDay = data.current.is_day === 1;
@@ -376,6 +423,7 @@ document.querySelectorAll(".site-button-img").forEach((img) => {
     });
 });
 
+// RECENT MEDIA - POPCORN IMG
 document.addEventListener("DOMContentLoaded", () => {
     const popcorn = document.querySelector(".popcorn");
     if (!popcorn || !window.gsap) return;
@@ -428,5 +476,47 @@ document.addEventListener("DOMContentLoaded", () => {
         shakeSound.currentTime = 0;
         shakeSound.play().catch(() => {});
         for (let i = 0; i < 6; i++) flingKernel();
+    });
+});
+
+// RECENT MEDIA - BOCCHER
+document.addEventListener("DOMContentLoaded", () => {
+    const bocchi = document.querySelector(".bocchi");
+    if (!bocchi || !window.gsap) return;
+
+    const rockingSrc = "images/random/bocchirocking.gif";
+    const sluggingSrc = "images/random/bocchislugging.png";
+
+    const preloadSlugging = new Image();
+    preloadSlugging.src = sluggingSrc;
+
+    const baseRotation = Number(gsap.getProperty(bocchi, "rotation"));
+
+    const shake = () =>
+        gsap.to(bocchi, {
+            overwrite: "auto",
+            keyframes: [
+                { rotation: baseRotation - 4, duration: 0.07 },
+                { rotation: baseRotation + 4, duration: 0.07 },
+                { rotation: baseRotation - 3, duration: 0.07 },
+                { rotation: baseRotation + 3, duration: 0.07 },
+                { rotation: baseRotation - 2, duration: 0.07 },
+                { rotation: baseRotation, duration: 0.07, ease: "power2.out" },
+            ],
+        });
+
+    bocchi.addEventListener("mouseenter", () => {
+        bocchi.src = sluggingSrc;
+        shake();
+    });
+
+    bocchi.addEventListener("mouseleave", () => {
+        bocchi.src = rockingSrc;
+        gsap.to(bocchi, {
+            rotation: baseRotation,
+            duration: 0.15,
+            overwrite: "auto",
+            ease: "power2.out",
+        });
     });
 });
