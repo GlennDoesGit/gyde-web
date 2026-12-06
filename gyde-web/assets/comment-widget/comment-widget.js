@@ -27,7 +27,7 @@ const s_replyId = "2082993712";
 const s_moderatedId = "1055717401"; // The Moderated field ID
 const s_sheetId = "19lFnEgj-1CXZlKG-jomRcvbWx-pbatxFC26jWmWXp84";
 
-let doModeration = true;
+let doModeration = false;
 
 // The values below are necessary for accurate timestamps, I've filled it in with EST as an example
 const s_timezone = +8; // Your personal timezone (Example: UTC-5:00 is -5 here, UTC+10:30 would be 10.5)
@@ -94,7 +94,7 @@ document.getElementsByTagName("head")[0].appendChild(c_cssLink);
 // HTML Form
 const v_mainHtml = `
     <div id="c_inputDiv">
-        <form id="c_form" onsubmit="c_submitButton.disabled = true; v_submitted = true;" method="post" target="c_hiddenIframe" action="https://docs.google.com/forms/d/e/${s_formId}/formResponse" autocomplete="off"></form>
+        <form id="c_form" method="post" target="c_hiddenIframe" action="https://docs.google.com/forms/d/e/${s_formId}/formResponse" autocomplete="off"></form>
     </div>
     <div id="c_container">${s_loadingText}</div>
 `;
@@ -108,7 +108,8 @@ const v_formHtml = `
         </div>
 
         <div id="c_websiteWrapper" class="c-inputWrapper">
-            <input class="c-input c-websiteInput" name="entry.${s_websiteId}" id="entry.${s_websiteId}" type="url" pattern="https://.*" placeholder="${s_websiteFieldLabel}">
+            <input class="c-input c-websiteInput" id="c_websiteInput" type="text" placeholder="${s_websiteFieldLabel}" autocomplete="off">
+            <input type="hidden" name="entry.${s_websiteId}" id="entry.${s_websiteId}" value="">
         </div>
     </div>
 
@@ -135,6 +136,38 @@ if (s_commentsOpen) {
     c_form.innerHTML = v_formHtml;
 } else {
     c_form.innerHTML = s_closedCommentsText;
+}
+
+// Website validation
+const v_websiteRegex = /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i;
+const v_schemeRegex = /^https?:\/\//i;
+
+if (s_commentsOpen) {
+    document.getElementById("c_websiteInput").addEventListener("input", (e) => {
+        e.target.setCustomValidity("");
+    });
+
+    c_form.addEventListener("submit", (event) => {
+        const visibleSite = document.getElementById("c_websiteInput");
+        const hiddenSite = document.getElementById(`entry.${s_websiteId}`);
+        const raw = visibleSite.value.trim();
+
+        if (raw === "") {
+            hiddenSite.value = "";
+        } else {
+            const withoutScheme = raw.replace(v_schemeRegex, "");
+            if (!v_websiteRegex.test(withoutScheme)) {
+                event.preventDefault();
+                visibleSite.setCustomValidity("Enter a valid website.");
+                visibleSite.reportValidity();
+                return;
+            }
+            hiddenSite.value = "https://" + withoutScheme;
+        }
+
+        c_submitButton.disabled = true;
+        v_submitted = true;
+    });
 }
 
 // Initialize misc things
@@ -216,6 +249,7 @@ function getComments() {
     // Clear input fields too
     if (s_commentsOpen) {
         document.getElementById(`entry.${s_nameId}`).value = "";
+        document.getElementById("c_websiteInput").value = "";
         document.getElementById(`entry.${s_websiteId}`).value = "";
         document.getElementById(`entry.${s_textId}`).value = "";
     }
