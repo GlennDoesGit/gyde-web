@@ -65,13 +65,13 @@ a[href^="http"] {
 
 @font-face {
     font-family: "PixelMPlus";
-    src: url("../assets/fonts/PixelMplus12-Regular.ttf");
+    src: url("../assets/fonts/PixelMplus12-Regular.woff2");
     font-weight: 400;
 }
 
 @font-face {
     font-family: "PixelMPlus";
-    src: url("../assets/fonts/PixelMplus12-Regular.ttf");
+    src: url("../assets/fonts/PixelMplus12-Regular.woff2");
     font-weight: 700;
 }
 
@@ -84,5 +84,5 @@ a[href^="http"] {
 /* Handwritten Thin */
 @font-face {
     font-family: "ZenKurenaido";
-    src: url("../assets/fonts/ZenKurenaido.ttf");
+    src: url("../assets/fonts/ZenKurenaido.woff2");
 }
