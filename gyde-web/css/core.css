@@ -1,5 +1,5 @@
 html {
-    font-family: CrimsonPro;
+    font-family: CrimsonPro, NotoSerifJP;
     font-size: 16px;
     color: var(--color-text);
 
@@ -18,7 +18,7 @@ body {
     box-sizing: border-box;
 }
 
-/* Internal Links */
+/* internal Links */
 a {
     color: var(--color-link);
     text-decoration-style: dotted;
@@ -26,17 +26,13 @@ a {
     box-decoration-break: clone;
 }
 
-a:hover {
-    color: var(--color-link2);
-}
-
-.em-hover:hover {
-    font-style: italic;
-}
-
-/* External Links */
+/* external Links */
 a[href^="http"] {
     text-decoration-style: solid;
+}
+
+a:hover {
+    color: var(--color-link2);
 }
 
 @font-face {
@@ -67,6 +63,7 @@ a[href^="http"] {
     font-weight: 200 900;
 }
 
+/* Win98 Font for non-windows */
 @font-face {
     font-family: "PixelMPlus";
     src: url("../assets/fonts/PixelMplus12-Regular.woff2");
@@ -89,4 +86,31 @@ a[href^="http"] {
 @font-face {
     font-family: "ZenKurenaido";
     src: url("../assets/fonts/ZenKurenaido.woff2");
+}
+
+/* Serif JP Font */
+@font-face {
+    font-family: "NotoSerifJP";
+    src: url("../assets/fonts/NotoSerifJP-trimmed.woff2");
+}
+
+/* Sans Serif JP Font */
+@font-face {
+    font-family: "ZenKakuNew";
+    src: url("../assets/fonts/ZenKakuGothicNew-Light.woff2");
+    font-weight: 200;
+}
+
+/* Sans Serif JP Font */
+@font-face {
+    font-family: "ZenKakuNew";
+    src: url("../assets/fonts/ZenKakuGothicNew-Regular.woff2");
+    font-weight: 400;
+}
+
+/* Sans Serif JP Font */
+@font-face {
+    font-family: "ZenKakuNew";
+    src: url("../assets/fonts/ZenKakuGothicNew-Bold.woff2");
+    font-weight: 700;
 }

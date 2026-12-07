@@ -1,3 +1,4 @@
+// STATIC SPLASH TEXTS
 const splashTexts = [
     "nat 1...",
     "welcome!",
@@ -23,8 +24,8 @@ const splashTexts = [
     "javascript is hard",
     "javascript is scary",
     "css is very cool",
-    "but minecraft did it first",
-    "webmaster LOVES APIs!!!",
+    "minecraft did it first",
+    "webmaster loves APIs!!!",
     "I love the indie web!",
     "it's cool to self host",
     "what a thrill",
@@ -32,10 +33,20 @@ const splashTexts = [
     "ジャイドのウェブ",
     "にほんごのべんきょする",
     "made with love for the indie-web",
+    "it is what it is",
+    "whatever happens, happens",
 ];
 
+// DYNAMIC SPLASH TEXTS
+// days since website up
+const siteStart = new Date(2026, 10, 22);
+const daysRunning = Math.max(0, Math.floor((Date.now() - siteStart.getTime()) / 86400000));
+splashTexts.push(`${daysRunning} days and counting`);
+
+// 1 in x chance for splash text
 splashTexts.push(`1 in ${splashTexts.length + 1} to get this btw`);
 
+// pick and show splash text
 const splashElement = document.getElementById("splash-text");
 const randomIndex = Math.floor(Math.random() * splashTexts.length);
 

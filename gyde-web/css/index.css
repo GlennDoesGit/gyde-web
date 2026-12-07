@@ -54,8 +54,8 @@ header {
 }
 
 .wave-title {
-    --wave-duration: 2s;
-    --wave-amplitude: 2px;
+    --wave-duration: 4s;
+    --wave-amplitude: 5px;
 }
 
 #splash-text {
