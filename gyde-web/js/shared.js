@@ -1,14 +1,23 @@
-document.querySelectorAll(".wave-text").forEach((waveText) => {
-    const string = waveText.textContent;
-    waveText.textContent = "";
+function waveText(el) {
+    const string = el.textContent;
+    el.textContent = "";
 
-    [...string].forEach((char, i) => {
+    [...string].forEach((char) => {
         const span = document.createElement("span");
         span.textContent = char;
-        span.style.animationDelay = `${i * 0.1}s`;
-        waveText.appendChild(span);
+        el.appendChild(span);
     });
-});
+
+    const styles = getComputedStyle(el);
+    const duration = parseFloat(styles.getPropertyValue("--wave-duration")) || 1.5;
+    const stagger = parseFloat(styles.getPropertyValue("--wave-stagger")) || 0.1;
+
+    el.querySelectorAll("span").forEach((span, i) => {
+        span.style.animationDelay = `${i * stagger - duration}s`;
+    });
+}
+
+document.querySelectorAll(".wave-text").forEach((el) => waveText(el));
 
 // Header morphing.
 document.addEventListener("DOMContentLoaded", () => {

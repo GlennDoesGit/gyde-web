@@ -53,6 +53,11 @@ header {
     margin-top: 1.5rem;
 }
 
+.wave-title {
+    --wave-duration: 2s;
+    --wave-amplitude: 2px;
+}
+
 #splash-text {
     font-family: "CrimsonPro";
     color: yellow;

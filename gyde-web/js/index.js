@@ -37,10 +37,10 @@ const splashTexts = [
 splashTexts.push(`1 in ${splashTexts.length + 1} to get this btw`);
 
 const splashElement = document.getElementById("splash-text");
-
 const randomIndex = Math.floor(Math.random() * splashTexts.length);
 
 splashElement.textContent = splashTexts[randomIndex];
+waveText(splashElement);
 
 // TIME WIDGET
 // Credits to https://louispretends.com for these snippets. I really liked it on his site.

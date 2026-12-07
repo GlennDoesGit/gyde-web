@@ -301,20 +301,25 @@ input[type="checkbox"][disabled]:checked + label::after {
 /* ----------------------- */
 /* Shared Elements Styling */
 /* ----------------------- */
+.wave-text {
+    --wave-duration: 4s; /* speed */
+    --wave-amplitude: 2px; /* height */
+    --wave-stagger: 0.1s; /* direction of wave & delay between txt */
+}
 
 .wave-text span {
     display: inline-block;
-    animation: wave 3s ease-in-out infinite;
     white-space: pre;
+    animation: wave var(--wave-duration) ease-in-out infinite;
 }
 
 @keyframes wave {
     0%,
     100% {
-        transform: translateY(1);
+        transform: translateY(0);
     }
     50% {
-        transform: translateY(-2px);
+        transform: translateY(calc(var(--wave-amplitude) * -1));
     }
 }
 
@@ -387,7 +392,7 @@ nav {
     }
 
     a:hover {
-        filter: drop-shadow(0 0 8px var(--color-highlight));
+        filter: drop-shadow(0 0 6px var(--color-highlight));
     }
 
     text {
@@ -456,4 +461,19 @@ nav {
     image-rendering: initial;
     object-fit: contain;
     vertical-align: bottom;
+}
+
+.bw-img {
+    --flip: 1;
+    --zoom: 1;
+    --tilt: 0deg;
+
+    filter: grayscale(1);
+    transform: scale(calc(var(--flip) * var(--zoom)), var(--zoom)) rotate(var(--tilt));
+
+    &:hover {
+        filter: grayscale(0);
+        --zoom: 1.05;
+        --tilt: 4deg;
+    }
 }
