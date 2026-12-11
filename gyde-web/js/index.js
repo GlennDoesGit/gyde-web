@@ -1,6 +1,19 @@
+// RANDOM SITE TITLE CAPPING
+const originalTitle = document.title;
+
+function randomizeCase(text) {
+    return text
+        .split("")
+        .map((char) => (Math.random() < 0.25 ? char.toUpperCase() : char.toLowerCase()))
+        .join("");
+}
+
+setInterval(() => {
+    document.title = randomizeCase(originalTitle);
+}, 1500);
+
 // STATIC SPLASH TEXTS
 const splashTexts = [
-    "nat 1...",
     "welcome!",
     "a portfolio website",
     "a personal website",
@@ -19,7 +32,6 @@ const splashTexts = [
     "listen to coldplay",
     "listen to porter robinson",
     "listen to c418",
-    "nat 20!",
     "it works for me",
     "javascript is hard",
     "javascript is scary",
@@ -35,6 +47,8 @@ const splashTexts = [
     "made with love for the indie-web",
     "it is what it is",
     "whatever happens, happens",
+    "memento mori",
+    "the end is never the end is never the end is",
 ];
 
 // DYNAMIC SPLASH TEXTS
@@ -43,14 +57,18 @@ const siteStart = new Date(2026, 10, 22);
 const daysRunning = Math.max(0, Math.floor((Date.now() - siteStart.getTime()) / 86400000));
 splashTexts.push(`${daysRunning} days and counting`);
 
-// 1 in x chance for splash text
+// DND D20
+splashTexts.splice(1, 0, "nat 1...");
+splashTexts.splice(20, 0, "NAT 20!");
+
+// 1 in x chance for splash text <- MUST BE LAST!!!
 splashTexts.push(`1 in ${splashTexts.length + 1} to get this btw`);
 
 // pick and show splash text
 const splashElement = document.getElementById("splash-text");
 const randomIndex = Math.floor(Math.random() * splashTexts.length);
 
-splashElement.textContent = splashTexts[randomIndex];
+splashElement.textContent = splashTexts[20];
 waveText(splashElement);
 
 // TIME WIDGET

@@ -288,6 +288,10 @@ input[type="checkbox"][disabled]:checked + label::after {
     color: var(--color-highlight);
 }
 
+.accent-text {
+    color: var(--color-accent) !important;
+}
+
 .no-style-link,
 .no-style-link:link,
 .no-style-link:visited,
@@ -320,6 +324,24 @@ input[type="checkbox"][disabled]:checked + label::after {
     }
     50% {
         transform: translateY(calc(var(--wave-amplitude) * -1));
+    }
+}
+
+.bounce-text span {
+    display: inline-block;
+    white-space: pre;
+    animation: bounce 2s infinite;
+    animation-delay: calc(0.1s * var(--i));
+}
+
+@keyframes bounce {
+    0%,
+    40%,
+    100% {
+        transform: translateY(0);
+    }
+    20% {
+        transform: translateY(-5px);
     }
 }
 

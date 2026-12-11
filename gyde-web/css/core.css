@@ -9,6 +9,8 @@ html {
 
 body {
     background: var(--color-black);
+    margin: 0;
+    padding: 0;
 }
 
 * {

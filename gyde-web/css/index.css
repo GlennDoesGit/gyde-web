@@ -3,9 +3,6 @@ body {
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
-
-    margin: 0;
-    padding: 0;
 }
 
 /* Header Elements */
@@ -46,9 +43,9 @@ header {
     font-family: "blue";
     font-size: 5rem;
     text-shadow:
-        2px 3px 0px var(--color-black),
+        3px 4px 0px var(--color-black),
         0px 0px 24px var(--color-black),
-        0px 0px 12px var(--color-text);
+        0px 0px 6px var(--color-text);
     letter-spacing: 12px;
     margin-top: 1.5rem;
 }
@@ -129,8 +126,15 @@ header {
     margin-left: -70px;
     margin-bottom: -70px;
 
-    top: -15px;
-    right: -75px;
+    top: -14px;
+    right: -65px;
+
+    filter: grayscale(1);
+
+    &:hover {
+        filter: grayscale(0);
+        transform: scaleX(-1) rotate(-2deg) scale(1.05);
+    }
 }
 
 /* UPDATES */
@@ -285,7 +289,6 @@ header {
 /* ------ */
 .status .winbody {
     background-image: url(../images/ui/dark-dither-bg.png);
-    font-size: 14px;
 }
 
 .status-mood-container {
@@ -311,8 +314,14 @@ header {
     padding: 0px 2px;
 }
 
+#status-text {
+    font-family: CrimsonPro;
+    font-size: 16px;
+}
+
 #status-date {
     color: var(--color-text2);
+    font-size: 14px;
 }
 
 .status-day-log {
@@ -496,10 +505,18 @@ td {
     z-index: 1000;
     pointer-events: none;
     max-width: 200px;
+    min-width: 160px;
     border: 6px solid var(--color-text);
     outline: 1px solid var(--color-black);
+    filter: drop-shadow(6px 6px 0 var(--color-highlight2));
+}
+
+.movie-poster img {
+    width: 100%;
+    height: auto;
+    display: block;
     image-rendering: pixelated;
-    filter: url(#dither) drop-shadow(6px 6px 0 var(--color-highlight2));
+    filter: url(#dither);
 }
 
 .popcorn {
@@ -509,7 +526,7 @@ td {
     right: -30px;
     top: 67px;
     filter: drop-shadow(1px 1px 4px var(--color-black));
-    rotate: 25deg;
+    rotate: 18deg;
 }
 
 .popcorn-kernel {
@@ -667,7 +684,20 @@ td {
     border: 6px solid var(--color-text);
     outline: 1px solid var(--color-black);
     image-rendering: pixelated;
-    filter: url(#dither) drop-shadow(6px 6px 0 var(--color-highlight));
+    filter: drop-shadow(6px 6px 0 var(--color-highlight));
+}
+
+.game-poster img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: url(#dither);
+}
+
+.no-image {
+    padding: 8px;
+    text-align: center;
+    background-color: var(--color-black);
 }
 
 /* Scollring BUTTONS */

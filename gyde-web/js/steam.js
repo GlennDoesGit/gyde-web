@@ -3,6 +3,7 @@ const MAX_GAMES = 2;
 const COL_ONLINE = "#79beda";
 const COL_PLAYING = "#87dd95";
 const COL_OFFLINE = "#c66666";
+const POSTER_GAP = 12;
 
 function renderProfile(data) {
     if (!data) return;
@@ -27,20 +28,28 @@ function renderProfile(data) {
         link.className = "no-style-link";
         state.appendChild(link);
 
-        const banner = document.createElement("img");
-        banner.className = "game-poster";
-        banner.src = data.currentGameImage;
-        banner.alt = `${data.currentGame} poster`;
-        state.appendChild(banner);
+        const poster = createPoster(data.currentGameImage, `${data.currentGame} poster`);
+        state.appendChild(poster);
 
-        attachPoster(state, banner);
+        attachPoster(state, poster);
     } else {
         const s = data.status ?? "";
         state.textContent = s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : "No info";
 
-        state.style.color = s === "OFFLINE" ? COL_OFFLINE : COL_ONLINE;
-        if (s === "ONLINE") {
+        if (s === "ONLINE" || s === "AWAY" || s === "SNOOZE") {
+            state.style.color = COL_ONLINE;
             avatar.style.outlineColor = COL_ONLINE;
+            avatar.style.outlineStyle = "solid";
+
+            if (s === "AWAY" || s === "SNOOZE") {
+                avatar.style.outlineStyle = "dashed";
+            }
+        } else if (s === "BUSY") {
+            // apparently this is a legacy status but api can still returns it(?)
+            state.style.color = COL_OFFLINE;
+            avatar.style.outlineColor = COL_OFFLINE;
+        } else if (s === "OFFLINE") {
+            state.style.color = COL_OFFLINE;
         }
     }
 }
@@ -67,17 +76,41 @@ function renderGames(games, container) {
         hrsPlayed.textContent = `${formatHours(game.gameHoursTotal)} on record`;
         gameEntry.appendChild(hrsPlayed);
 
-        const banner = document.createElement("img");
-        banner.className = "game-poster";
-        banner.src = game.gameImage;
-        banner.alt = `${game.gameName} poster`;
-        gameEntry.appendChild(banner);
-
-        gameEntry.appendChild(banner);
-        attachPoster(gameEntry, banner);
+        const poster = createPoster(game.gameImage, `${game.gameName} poster`);
+        gameEntry.appendChild(poster);
+        attachPoster(gameEntry, poster);
 
         container.appendChild(gameEntry);
     }
+}
+
+function createPoster(src, alt) {
+    const poster = document.createElement("div");
+    poster.className = "game-poster";
+
+    const img = document.createElement("img");
+    img.alt = alt;
+
+    const fallback = document.createElement("p");
+    fallback.className = "no-image";
+    fallback.textContent = "No image found";
+    fallback.style.display = "none";
+
+    const showFallback = () => {
+        img.style.display = "none";
+        fallback.style.display = "block";
+    };
+
+    img.onerror = showFallback;
+
+    if (src) {
+        img.src = src;
+    } else {
+        showFallback();
+    }
+
+    poster.append(img, fallback);
+    return poster;
 }
 
 function formatHours(hours) {
@@ -90,8 +123,6 @@ function formatHours(hours) {
     }
     return `${h}h ${m}m`;
 }
-
-const POSTER_GAP = 12;
 
 function attachPoster(target, banner) {
     target.addEventListener("mousemove", (e) => {
@@ -115,7 +146,6 @@ async function loadGames() {
         const data = await res.json();
         renderProfile(data);
 
-        // if currently playing a game remove from the list.
         const games = (data.lastPlayedGames ?? []).filter((g) => String(g.appid) !== String(data.currentGameAppid)).slice(0, MAX_GAMES);
 
         renderGames(games, container);

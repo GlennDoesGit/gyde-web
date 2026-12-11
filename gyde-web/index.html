@@ -2,7 +2,7 @@
 <html lang="en">
     <head>
         <!-- meta -->
-        <title>gyde.site</title>
+        <title>gyde's web</title>
         <meta name="Gyde's Web" content="A personal indie website." />
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -57,13 +57,13 @@
                     </a>
                     <ul>
                         <li>
-                            <a href="about/index.html"><img src="about/favicon.png" class="icon" />webmaster</a>
+                            <a href="about/"><img src="about/favicon.png" class="icon" />webmaster</a>
                         </li>
                         <li>
                             <a href="wip.html"><img src="about/site/favicon.png" class="icon" />webspace [wip]</a>
                         </li>
                         <li>
-                            <a href="wip.html"><img src="about/favs/favicon.png" class="icon" />favourites [wip]</a>
+                            <a href="about/favs/"><img src="about/favs/favicon.png" class="icon" />favourites</a>
                         </li>
                     </ul>
                 </li>
@@ -100,7 +100,7 @@
                     </a>
                     <ul>
                         <li>
-                            <a href="gallery/photos/"><img src="gallery/photos/favicon.png" class="icon" />photos [wip]</a>
+                            <a href="wip.html"><img src="gallery/photos/favicon.png" class="icon" />photos [wip]</a>
                         </li>
 
                         <li>
@@ -178,16 +178,15 @@
                     <div class="winbody win-inset">
                         <h2>Hello!</h2>
                         <p>
-                            21/11/2026: If you're here from Neocities or Nekoweb, <span class="highlight-text">I would love to see your messages</span>, so
-                            please leave a comment!<br /><br />I've been lurking and browsing indie-sites for a while but this is the first time I've put my own
-                            site up in this space. A lot of things are still WIP but I'll be working on this every day.<br /><br />
-                            I absolutely <span class="highlight-text">adore</span> the indie-web and I've wanted to make my own personal site for a while. More
-                            info <a href="wip.html">here</a> if you want.<br /><br />
+                            I love the indie-web and I've wanted to make my own personal site for a while. More info <a href="wip.html">here</a> if
+                            you want.<br /><br />
 
-                            <img class="arc" src="images/random/neco-arc-lying-dither.gif" alt="Neco-Arc lying down" />
-                            If you're here for business reasons <img src="images/emotes/PepeBusiness.png" class="emote" data-tooltip="pepe business" />, my
-                            <a href="">portfolio page</a> contains all my past projects and accomplishments. <br /><br />Enjoy your stay and thanks for stopping
-                            by!
+                            <a href="about/index.html#mascot"><img class="arc" src="images/random/neco-lying.gif" alt="Neco-Arc lying down" /></a>
+
+                            If you're here for business reasons
+                            <img src="images/emotes/PepeBusiness.png" class="emote" data-tooltip="pepe business" />, my
+                            <a href="">portfolio page</a> contains all my past projects and accomplishments. <br /><br />Enjoy your stay and thanks
+                            for stopping by!
                         </p>
                     </div>
                 </div>
@@ -248,9 +247,17 @@
                         <div class="winbody win-inset">
                             <div class="update-log winscroll">
                                 <div class="update-entry">
+                                    <h2>12-12-2026</h2>
+                                    <ul class="dash-list">
+                                        <li><a href="about/favs/">favs done!</a>, might come back to tweak it tho</li>
+                                        <li>improved steam widget (away status, better game header fetching)</li>
+                                        <li>general improvements</li>
+                                    </ul>
+                                </div>
+                                <div class="update-entry">
                                     <h2>7-12-2026</h2>
                                     <ul class="dash-list">
-                                        <li><a href="about/index.html">about page done!</a></li>
+                                        <li><a href="about/">about page done!</a></li>
                                         <li>a bunch of home page tweaks (added notes to media, new weather icons, etc i forgot)</li>
                                     </ul>
                                 </div>
@@ -269,7 +276,7 @@
                                     </ul>
                                 </div>
                                 <div class="update-entry">
-                                    <h2>22-11-2026</h2>
+                                    <h2 style="color: var(--color-text)">22-11-2026 <- went live here!</h2>
                                     <ul class="dash-list">
                                         <li>status log is working now yippe</li>
                                         <li>fixed credit page scaling issue</li>
@@ -279,8 +286,8 @@
                                     <h2>21-11-2026</h2>
                                     <ul class="dash-list">
                                         <li>
-                                            finished <a href="others/credits/">credits</a> page, not super happy with my execution of the page and im too tired
-                                            of looking at it, might revisit it in the future.
+                                            finished <a href="others/credits/">credits</a> page, not super happy with my execution of the page and im
+                                            too tired of looking at it, might revisit it in the future.
                                         </li>
                                         <li>status widget completed! this one im actually pretty happy with.</li>
                                     </ul>
@@ -392,7 +399,7 @@
                     <div class="winbody win-inset">
                         <ul>
                             <li><a href="wip.html">About Site [wip]</a></li>
-                            <li><a href="wip.html">Favourites [wip]</a></li>
+                            <li><a href="about/favs/">Favourites</a></li>
                             <li><a href="gallery/nostalgia/">Nostalgia Shrine</a></li>
                             <li><a href="others/credits/">Credits</a></li>
                         </ul>
@@ -557,30 +564,6 @@
             </section>
         </div>
 
-        <!-- very cool dithering filter -->
-        <svg image-rendering="optimizeSpeed" width="0" height="0">
-            <filter id="dither" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-                <!-- saturate or desaturate before filtering -->
-                <feColorMatrix type="saturate" values="0.85" in="SourceGraphic" result="soft" />
-
-                <feImage
-                    width="4"
-                    height="4"
-                    xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAASElEQVR42gXBgQAAIAxFwW8QwhBCCCGEIYQQQgghhBBCCEMYwutOkphzYmbsvdG9l9YaEYG7o1or5xxKKay1UGYyxuC9R++dD7yGJkTj6F0HAAAAAElFTkSuQmCC"
-                />
-                <feTile result="tile" />
-
-                <feComposite operator="arithmetic" k1="0" k2="0.75" k3="0.25" k4="0" in="soft" in2="tile" />
-
-                <!-- quantize to 4 levels per channel for 64 colors -->
-                <feComponentTransfer>
-                    <feFuncR type="discrete" tableValues="0 0.333 0.667 1" />
-                    <feFuncG type="discrete" tableValues="0 0.333 0.667 1" />
-                    <feFuncB type="discrete" tableValues="0 0.333 0.667 1" />
-                </feComponentTransfer>
-            </filter>
-        </svg>
-
         <!-- popups -->
         <!-- status log -->
         <div class="window status-history draggable active" id="status-history" hidden>
@@ -597,4 +580,28 @@
             </div>
         </div>
     </body>
+
+    <!-- very cool dithering filter -->
+    <svg image-rendering="optimizeSpeed" width="0" height="0">
+        <filter id="dither" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+            <!-- saturate or desaturate before filtering -->
+            <feColorMatrix type="saturate" values="0.85" in="SourceGraphic" result="soft" />
+
+            <feImage
+                width="4"
+                height="4"
+                xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAASElEQVR42gXBgQAAIAxFwW8QwhBCCCGEIYQQQgghhBBCCEMYwutOkphzYmbsvdG9l9YaEYG7o1or5xxKKay1UGYyxuC9R++dD7yGJkTj6F0HAAAAAElFTkSuQmCC"
+            />
+            <feTile result="tile" />
+
+            <feComposite operator="arithmetic" k1="0" k2="0.75" k3="0.25" k4="0" in="soft" in2="tile" />
+
+            <!-- quantize to 4 levels per channel for 64 colors -->
+            <feComponentTransfer>
+                <feFuncR type="discrete" tableValues="0 0.333 0.667 1" />
+                <feFuncG type="discrete" tableValues="0 0.333 0.667 1" />
+                <feFuncB type="discrete" tableValues="0 0.333 0.667 1" />
+            </feComponentTransfer>
+        </filter>
+    </svg>
 </html>

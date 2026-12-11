@@ -1,8 +1,8 @@
 body {
     background-image: url(../images/background/er-nokron.png);
-
-    margin: 0;
-    padding: 0;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 
     display: flex;
     justify-content: center;
@@ -136,6 +136,7 @@ body {
     overflow-y: auto;
     overflow-x: hidden;
     padding: 32px 48px;
+    scroll-behavior: smooth;
 }
 
 /* --------- */
@@ -277,8 +278,8 @@ hr {
 /* responsif good website yes */
 @media (max-width: 720px) {
     .title {
-        font-size: 42px;
-        top: -42px;
+        font-size: 38px;
+        top: -40px;
     }
 
     .scroll {

@@ -25,6 +25,35 @@ function createHearts(rating) {
     return wrapper;
 }
 
+function createPoster(src, alt) {
+    const poster = document.createElement("div");
+    poster.className = "movie-poster";
+
+    const img = document.createElement("img");
+    img.alt = alt;
+
+    const fallback = document.createElement("p");
+    fallback.className = "no-image";
+    fallback.textContent = "No image found";
+    fallback.style.display = "none";
+
+    const showFallback = () => {
+        img.style.display = "none";
+        fallback.style.display = "block";
+    };
+
+    img.onerror = showFallback;
+
+    if (src) {
+        img.src = src;
+    } else {
+        showFallback();
+    }
+
+    poster.append(img, fallback);
+    return poster;
+}
+
 // Format YYYY-MM-DD to full date with suffix. Credits to HSIN.
 function formatDate(dateString) {
     const date = new Date(dateString);
@@ -118,10 +147,7 @@ function renderAnimes(animes, container) {
             rating.appendChild(rewatchingTxt);
         }
 
-        const poster = document.createElement("img");
-        poster.className = "movie-poster";
-        poster.src = anime.mainPicture.medium;
-        poster.alt = `${anime.title} poster`;
+        const poster = createPoster(anime.mainPicture?.medium, `${anime.title} poster`);
         animeEntry.appendChild(poster);
 
         attachPoster(animeEntry, poster);

@@ -24,13 +24,18 @@
     function render() {
         const { years, months, days } = getAge(birth, new Date());
         const el = document.getElementById("current-age");
-        if (el) {
-            if (months == 0) {
-                el.textContent = `${plural(years, "year")} and ${plural(days, "day")}`;
-            } else {
-                el.textContent = `${plural(years, "year")}, ${plural(months, "month")}, and ${plural(days, "day")}`;
-            }
-        }
+
+        // format for y, m, and d OR y and m, OR y.
+        const parts = [];
+        if (years) parts.push(plural(years, "year"));
+        if (months) parts.push(plural(months, "month"));
+        if (days) parts.push(plural(days, "day"));
+
+        let text;
+        if (parts.length === 2) text = `${parts[0]} and ${parts[1]}`;
+        else text = `${parts[0]}, ${parts[1]}, and ${parts[2]}`;
+
+        if (el) el.textContent = text;
     }
 
     render();

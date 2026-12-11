@@ -1,3 +1,4 @@
+// Wave text.
 function waveText(el) {
     const string = el.textContent;
     el.textContent = "";
@@ -18,6 +19,21 @@ function waveText(el) {
 }
 
 document.querySelectorAll(".wave-text").forEach((el) => waveText(el));
+
+// Bounce text.
+function bounceText(el) {
+    const string = el.textContent;
+    el.textContent = "";
+
+    [...string].forEach((char, i) => {
+        const span = document.createElement("span");
+        span.textContent = char;
+        span.style.setProperty("--i", i);
+        el.appendChild(span);
+    });
+}
+
+document.querySelectorAll(".bounce-text").forEach(bounceText);
 
 // Header morphing.
 document.addEventListener("DOMContentLoaded", () => {

@@ -1,0 +1,14 @@
+:root {
+    --color-highlight: rgb(255, 225, 0);
+    --color-highlight2: rgb(75, 255, 225);
+
+    --color-accent: #9c5b5b;
+    --color-accent2: #4d2323;
+    --color-black: #0f0e0e;
+
+    --color-text: #f1f1f1;
+    --color-text2: #b6b9c4;
+    --color-text3: #787d83;
+    --color-link: #a1b8aa;
+    --color-link2: #d6e2da;
+}
